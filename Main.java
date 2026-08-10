@@ -19,12 +19,12 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         ArrayList<Account> accounts = new ArrayList<>();
 
+        // Create Account
         System.out.println("===== CREATE ACCOUNT =====");
 
         System.out.print("Enter Account ID: ");
         int accountId = sc.nextInt();
 
-        // Check duplicate Account ID
         boolean exists = false;
 
         for (Account acc : accounts) {
@@ -49,9 +49,39 @@ public class Main {
             accounts.add(account);
 
             System.out.println("Account created successfully!");
-            System.out.println("Account ID: " + account.accountId);
-            System.out.println("Name: " + account.name);
-            System.out.println("Balance: " + account.balance);
+        }
+
+        // Deposit
+        System.out.println("\n===== DEPOSIT =====");
+
+        System.out.print("Enter Account ID: ");
+        int depositId = sc.nextInt();
+
+        Account depositAccount = null;
+
+        for (Account acc : accounts) {
+            if (acc.accountId == depositId) {
+                depositAccount = acc;
+                break;
+            }
+        }
+
+        if (depositAccount == null) {
+            System.out.println("Account not found!");
+        } else {
+            System.out.print("Enter Deposit Amount: ");
+            double amount = sc.nextDouble();
+
+            if (amount <= 0) {
+                System.out.println("Invalid deposit amount!");
+            } else {
+                depositAccount.balance = depositAccount.balance + amount;
+
+                System.out.println("Amount deposited successfully!");
+                System.out.println("Account ID: " + depositAccount.accountId);
+                System.out.println("Name: " + depositAccount.name);
+                System.out.println("Current Balance: " + depositAccount.balance);
+            }
         }
 
         sc.close();
