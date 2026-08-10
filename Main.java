@@ -117,6 +117,29 @@ public class Main {
             }
         }
 
+        // Check Bank Balance
+        System.out.println("\n===== CHECK BANK BALANCE =====");
+
+        System.out.print("Enter Account ID: ");
+        int balanceId = sc.nextInt();
+
+        Account balanceAccount = null;
+
+        for (Account acc : accounts) {
+            if (acc.accountId == balanceId) {
+                balanceAccount = acc;
+                break;
+            }
+        }
+
+        if (balanceAccount == null) {
+            System.out.println("Account not found!");
+        } else {
+            System.out.println("Account ID: " + balanceAccount.accountId);
+            System.out.println("Name: " + balanceAccount.name);
+            System.out.println("Bank Balance: " + balanceAccount.balance);
+        }
+
         sc.close();
     }
 }
