@@ -19,6 +19,7 @@ public class Main1 {
         Scanner sc = new Scanner(System.in);
         HashMap<Integer, Account> accounts = new HashMap<>();
 
+        // Create Account
         System.out.println("===== CREATE ACCOUNT =====");
 
         System.out.print("Enter Account ID: ");
@@ -40,9 +41,32 @@ public class Main1 {
             accounts.put(accountId, account);
 
             System.out.println("Account created successfully!");
-            System.out.println("Account ID: " + account.accountId);
-            System.out.println("Name: " + account.name);
-            System.out.println("Balance: " + account.balance);
+        }
+
+        // Deposit
+        System.out.println("\n===== DEPOSIT =====");
+
+        System.out.print("Enter Account ID: ");
+        int depositId = sc.nextInt();
+
+        Account depositAccount = accounts.get(depositId);
+
+        if (depositAccount == null) {
+            System.out.println("Account not found!");
+        } else {
+            System.out.print("Enter Deposit Amount: ");
+            double amount = sc.nextDouble();
+
+            if (amount <= 0) {
+                System.out.println("Invalid deposit amount!");
+            } else {
+                depositAccount.balance = depositAccount.balance + amount;
+
+                System.out.println("Amount deposited successfully!");
+                System.out.println("Account ID: " + depositAccount.accountId);
+                System.out.println("Name: " + depositAccount.name);
+                System.out.println("Current Balance: " + depositAccount.balance);
+            }
         }
 
         sc.close();
