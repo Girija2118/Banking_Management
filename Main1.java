@@ -94,6 +94,22 @@ public class Main1 {
             }
         }
 
+        // Check Bank Balance
+        System.out.println("\n===== CHECK BANK BALANCE =====");
+
+        System.out.print("Enter Account ID: ");
+        int balanceId = sc.nextInt();
+
+        Account balanceAccount = accounts.get(balanceId);
+
+        if (balanceAccount == null) {
+            System.out.println("Account not found!");
+        } else {
+            System.out.println("Account ID: " + balanceAccount.accountId);
+            System.out.println("Name: " + balanceAccount.name);
+            System.out.println("Bank Balance: " + balanceAccount.balance);
+        }
+
         sc.close();
     }
 }
