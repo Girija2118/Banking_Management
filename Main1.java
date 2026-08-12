@@ -37,7 +37,6 @@ public class Main1 {
             double balance = sc.nextDouble();
 
             Account account = new Account(accountId, name, balance);
-
             accounts.put(accountId, account);
 
             System.out.println("Account created successfully!");
@@ -63,9 +62,35 @@ public class Main1 {
                 depositAccount.balance = depositAccount.balance + amount;
 
                 System.out.println("Amount deposited successfully!");
-                System.out.println("Account ID: " + depositAccount.accountId);
-                System.out.println("Name: " + depositAccount.name);
                 System.out.println("Current Balance: " + depositAccount.balance);
+            }
+        }
+
+        // Withdraw
+        System.out.println("\n===== WITHDRAW =====");
+
+        System.out.print("Enter Account ID: ");
+        int withdrawId = sc.nextInt();
+
+        Account withdrawAccount = accounts.get(withdrawId);
+
+        if (withdrawAccount == null) {
+            System.out.println("Account not found!");
+        } else {
+            System.out.print("Enter Withdraw Amount: ");
+            double withdrawAmount = sc.nextDouble();
+
+            if (withdrawAmount <= 0) {
+                System.out.println("Invalid withdraw amount!");
+            } else if (withdrawAmount > withdrawAccount.balance) {
+                System.out.println("Insufficient balance!");
+            } else {
+                withdrawAccount.balance =
+                        withdrawAccount.balance - withdrawAmount;
+
+                System.out.println("Amount withdrawn successfully!");
+                System.out.println("Current Balance: "
+                        + withdrawAccount.balance);
             }
         }
 
